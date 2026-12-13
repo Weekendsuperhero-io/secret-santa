@@ -1,0 +1,79 @@
+/* Build input for /sistine.css. Run theme/build.mjs after changing classes in src/index.js. */
+@import "./sistine-theme.css";
+@source not "../node_modules";
+@source not "../test";
+
+/* The scene behind the crystal: a warm goldstone glow with copper glitter, drawn in the theme's own hue
+   so it follows the tint, a lighter dawn by day and a deep ember at night. */
+.santa-scene {
+  background-color: oklch(0.93 0.03 var(--glass-tint-h, 22));
+  background-image:
+    radial-gradient(circle at 18% 22%, oklch(0.9 0.09 calc(var(--glass-tint-h, 22) + 40) / 0.9) 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 64%, oklch(0.88 0.1 calc(var(--glass-tint-h, 22) + 30) / 0.8) 0 1px, transparent 2px),
+    radial-gradient(circle at 42% 84%, oklch(0.92 0.08 calc(var(--glass-tint-h, 22) + 50) / 0.7) 0 1px, transparent 2px),
+    radial-gradient(60rem 40rem at 10% -10%, oklch(0.8 0.12 var(--glass-tint-h, 22) / 0.55), transparent 70%),
+    radial-gradient(50rem 36rem at 100% 30%, oklch(0.78 0.12 calc(var(--glass-tint-h, 22) + 25) / 0.45), transparent 70%),
+    radial-gradient(48rem 40rem at 30% 110%, oklch(0.72 0.13 calc(var(--glass-tint-h, 22) - 8) / 0.45), transparent 70%);
+  background-size: 23px 29px, 37px 31px, 41px 47px, auto, auto, auto;
+  background-attachment: fixed;
+}
+.dark .santa-scene {
+  background-color: oklch(0.2 0.04 var(--glass-tint-h, 22));
+  background-image:
+    radial-gradient(circle at 18% 22%, oklch(0.82 0.12 calc(var(--glass-tint-h, 22) + 40) / 0.75) 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 64%, oklch(0.78 0.13 calc(var(--glass-tint-h, 22) + 30) / 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 42% 84%, oklch(0.85 0.1 calc(var(--glass-tint-h, 22) + 50) / 0.5) 0 1px, transparent 2px),
+    radial-gradient(60rem 40rem at 10% -10%, oklch(0.42 0.12 var(--glass-tint-h, 22) / 0.7), transparent 70%),
+    radial-gradient(50rem 36rem at 100% 30%, oklch(0.36 0.1 calc(var(--glass-tint-h, 22) + 25) / 0.6), transparent 70%),
+    radial-gradient(48rem 40rem at 30% 110%, oklch(0.3 0.11 calc(var(--glass-tint-h, 22) - 8) / 0.6), transparent 70%);
+}
+@media (max-width: 640px) { .santa-scene { background-attachment: scroll; } }
+
+/* Snow: two layers of soft flakes drifting down behind everything, drawn with CSS only, so it needs no
+   script and the crystal cards blur it like real glass. The far layer is small and slow, the near one
+   bigger and quicker. It stays still for anyone who asks their device for reduced motion. */
+.santa-scene { position: relative; isolation: isolate; }
+.santa-scene::before,
+.santa-scene::after {
+  content: "";
+  position: fixed;
+  inset: -20vh 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+.santa-scene::before {
+  background-image:
+    radial-gradient(circle at 20% 30%, oklch(1 0 0 / 0.9) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 70% 10%, oklch(1 0 0 / 0.8) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 45% 75%, oklch(1 0 0 / 0.85) 0 1.4px, transparent 2.2px),
+    radial-gradient(circle at 90% 55%, oklch(1 0 0 / 0.7) 0 1px, transparent 1.8px);
+  background-size: 140px 160px, 190px 210px, 230px 170px, 170px 230px;
+  animation: santa-snow-far 38s linear infinite;
+  opacity: 0.85;
+}
+.santa-scene::after {
+  background-image:
+    radial-gradient(circle at 30% 20%, oklch(1 0 0 / 0.95) 0 2.4px, transparent 3.6px),
+    radial-gradient(circle at 80% 60%, oklch(1 0 0 / 0.9) 0 2px, transparent 3.2px),
+    radial-gradient(circle at 55% 90%, oklch(1 0 0 / 0.85) 0 2.8px, transparent 4.2px);
+  background-size: 260px 300px, 340px 280px, 300px 360px;
+  animation: santa-snow-near 22s linear infinite;
+  filter: blur(0.4px);
+}
+/* By day, give the flakes a faint cool edge so white reads on the pale goldstone. */
+:root:not(.dark) .santa-scene::before,
+:root:not(.dark) .santa-scene::after {
+  filter: drop-shadow(0 0 1px oklch(0.55 0.04 250 / 0.55));
+}
+@keyframes santa-snow-far {
+  from { background-position: 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 0 160px, 0 210px, 0 170px, 0 230px; } /* one tile down: seamless loop */
+}
+@keyframes santa-snow-near {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: -260px 300px, 340px 280px, 0 360px; } /* whole tiles: seamless loop */
+}
+@media (prefers-reduced-motion: reduce) {
+  .santa-scene::before, .santa-scene::after { animation: none; }
+}

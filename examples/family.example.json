@@ -1,0 +1,21 @@
+{
+  "year": 2026,
+  "budget": 50,
+  "vault": "Secret Santa",
+  "participants": [
+    {"name": "Ana",   "email": "ana@example.com",   "wishlist": ["a warm rain jacket", "anything for hiking"]},
+    {"name": "Ben",   "email": "ben@example.com",   "wishlist": ["a backpack for the office", "a USB drive"]},
+    {"name": "Chloe", "email": "chloe@example.com", "wishlist": ["a silver ring", "simple jewelry"]},
+    {"name": "Dev",   "email": "dev@example.com",   "wishlist": ["a cotton t-shirt", "a casual jacket"]},
+    {"name": "Ezra",  "email": "ezra@example.com",  "wishlist": ["a portable hard drive", "gadgets"], "budget": 75},
+    {"name": "Farah", "email": "farah@example.com", "wishlist": ["a cozy winter coat", "earrings"]}
+  ],
+  "exclusions": [
+    ["Ana", "Ben"],
+    ["Chloe", "Dev"]
+  ],
+  "last_year": {
+    "Ana": "Chloe",
+    "Ezra": "Farah"
+  }
+}

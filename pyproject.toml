@@ -1,0 +1,18 @@
+[project]
+name = "santa-elf"
+version = "0.4.0"
+description = "Santa's Shopping Elf and Secret Santa: a fair draw, private matches in 1Password, and a Grok gift elf that never sees a secret."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "openai>=1.40",
+    "requests>=2.31",
+]
+
+[project.scripts]
+santa-elf = "santa_elf.agent:main"
+secret-santa = "santa_elf.secret_santa.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

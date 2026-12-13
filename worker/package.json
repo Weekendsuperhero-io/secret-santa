@@ -1,0 +1,14 @@
+{
+  "name": "secret-santa-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/worker.test.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2",
+    "cf": "^1.1.0",
+    "vite": "^8.4.2"
+  }
+}

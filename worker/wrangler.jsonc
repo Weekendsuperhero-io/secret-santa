@@ -1,0 +1,21 @@
+{
+  "name": "secret-santa",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "YEAR": "2026",
+    "KID_BUDGET": "30",
+    "ADULT_BUDGET": "100",
+    "VAULT": "Secret Santa"
+  },
+  // Paste the database_id that `npx wrangler d1 create secret-santa` prints,
+  // or let wrangler add this block for you when it asks.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "secret-santa",
+      "database_id": "PASTE-DATABASE-ID-HERE"
+    }
+  ]
+  // ADMIN_TOKEN is a secret: npx wrangler secret put ADMIN_TOKEN
+}
